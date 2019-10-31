@@ -84,24 +84,49 @@ MATCH (d:Diagnosis) RETURN d.id AS name, avg(size((d)<-[:INDICATES]-()))
 
 Количество запросов: 6.
 
-```
-Поиск симптомов
-SELECT id FROM Symptom WHERE(Symptom = "Headache" || ... || symptom = "Upper abdomial pain")
-```
+`Поиск симптомов`
 
-```Поиск индексов диагнозов, содержащие выбранные пользователем симптомы.
-SELECT did from Diagnosistics WHERE( syd = id1 || ... || syd =idn) 
-```
+`Поиск индексов диагнозов, содержащие выбранные пользователем симптомы.`
 
-```
-Поиск названия диагнозов.
-SELECT did, Count(syd) as kol FROM Diagnosis 
-GROUP BY did 
-```
+`Поиск названия диагнозов.`
 
 `Поиск общего количества симптомов для каждого диагноза.`
 
 `Создание и заполнение итоговой таблицы с диагнозами и их вероятностью.`
+
+```
+Q1
+SELECT syd, count(did) a kol from Diagnosis
+GROUP BY syd
+ORDER BY DESC
+LIMIT 10;
+
+Q2
+SELECT did FROM Diagnosis
+WHERE syd = (SELECT syd FROM Q1);
+
+Q3
+SELECT did, Count (syd) as kol from Diagnosis
+GROUP BY did;
+
+Q4
+SELECT symptom FROM Symptom
+WHERE id = (SELECT syd FROM Q1)
+
+Q4
+SELECT diagnosis FROM Diagnoses
+WHERE id = (SELECT did FROM Q2)
+
+Q5
+CREATE TABLE Result (
+id INT NOT NULL
+Dia VARCHAR(255)
+rate INT);
+
+Q6
+INSERT INTO Result (id, Dia,rate)
+VALUES(i,"Headache","ratevalue"
+```
 
 2. Построение столбчатой диаграммы для выбранных симптомов.
 
@@ -119,7 +144,7 @@ GROUP BY did
 
 Количество запросов: 6.
 
-`Поиск количества диагнозов, соответствующих каждому симптому, и распределение их по убыванию этого количества.`
+`Поиск количества диагнозов, соответствующих каждому симптому, и распределение их по убыванию этого количества.```
 
 `Поиск диагнозов, имеющие часто встречающиеся симптомы.`
 
