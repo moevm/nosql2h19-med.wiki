@@ -53,6 +53,11 @@ MATCH (d:Diagnosis) RETURN d.id AS name, selected_num/size((d)<-[:INDICATES]-()
 MATCH (s:Symptom) RETURN s.id AS name, size((s)-[:INDICATES]->()) LIMIT 10
 ```
 
+```
+4. среднее количество симптомов
+MATCH (d:Diagnosis) RETURN d.id AS name, avg(size((d)<-[:INDICATES]-()))
+```
+
 # Mодель SQL
 
 ![](https://github.com/moevm/nosql2h19-med/blob/master/img/sql.jpg)
