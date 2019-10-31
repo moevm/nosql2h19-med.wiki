@@ -38,14 +38,20 @@ R = 5*N
 3. Наиболее часто встречающиеся симптомы = R
 4. Среднее число симптомов для определения диагноза.= R 
 
-```1. узнать болезнь
-MATCH (s:Symptoms{id: sym_id})-[:INDICATES]->(d:Diagnosis) RETURN d.name ```
+```
+1. узнать болезнь
+MATCH (s:Symptoms{id: sym_id})-[:INDICATES]->(d:Diagnosis) RETURN d.name 
+```
 
-```2. получить статистику
-MATCH (d:Diagnosis) RETURN d.id AS name, selected_num/size((d)<-[:INDICATES]-()```
+```
+2. получить статистику
+MATCH (d:Diagnosis) RETURN d.id AS name, selected_num/size((d)<-[:INDICATES]-()
+```
 
-```3. наиболее часто встречающиеся симптомы
-MATCH (s:Symptom) RETURN s.id AS name, size((s)-[:INDICATES]->()) LIMIT 10```
+```
+3. наиболее часто встречающиеся симптомы
+MATCH (s:Symptom) RETURN s.id AS name, size((s)-[:INDICATES]->()) LIMIT 10
+```
 
 # Mодель SQL
 
