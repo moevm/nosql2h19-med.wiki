@@ -66,10 +66,10 @@ R = 5*N
 
 Количество запросов: 6.
 
-`Поиск симптомов
-SELECT id FROM Symptom
-WHERE(Symptom = "Headache" || ... || symptom = "Upper abdomial pain")
-`
+```
+Поиск симптомов
+SELECT id FROM Symptom WHERE(Symptom = "Headache" || ... || symptom = "Upper abdomial pain")
+```
 
 `Поиск индексов диагнозов, содержащие выбранные пользователем симптомы.`
 
